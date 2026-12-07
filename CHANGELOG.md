@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Summary of Changes
 ------------------
 
+## [1.20.5] - 2026-12-07
+[1.20.5]: https://github.com/cilium/cilium/compare/v1.20.4...v1.20.5
+
+**Misc Changes:**
+* chore(deps): update all github action dependencies (minor) (cilium/hubble#1844, @renovate[bot])
+* chore(deps): update all github action dependencies (patch) (cilium/hubble#1842, @renovate[bot])
+* chore(deps): update golang to v1.27.4 (cilium/hubble#1843, @renovate[bot])
+* chore(deps): update helm/kind-action action to v1.15.2 (cilium/hubble#1840, @renovate[bot])
+* chore(deps): update library/golang:1.27.3-alpine docker digest to fa3d596 (cilium/hubble#1839, @renovate[bot])
+* chore(deps): update module go.opentelemetry.io/otel/trace to v1.47.0 [security] (cilium/hubble#1841, @renovate[bot])
+
+
 ## [1.20.4] - 2026-11-05
 [1.20.4]: https://github.com/cilium/cilium/compare/v1.20.2...v1.20.4
 
