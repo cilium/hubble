@@ -72,7 +72,7 @@ this reason, only the latest Hubble CLI version is maintained.
 
 | Version                                              | Release Date         | Maintained | Supported Cilium Version | Artifacts                                                               |
 |------------------------------------------------------|----------------------|------------|--------------------------|-------------------------------------------------------------------------|
-| [v1.20](https://github.com/cilium/hubble/tree/main)  | 2026-11-05 (v1.20.4) | Yes        | Cilium 1.20 and older    | [GitHub Release](https://github.com/cilium/hubble/releases/tag/v1.20.4) |
+| [v1.20](https://github.com/cilium/hubble/tree/main)  | 2026-12-07 (v1.20.5) | Yes        | Cilium 1.20 and older    | [GitHub Release](https://github.com/cilium/hubble/releases/tag/v1.20.5) |
 
 ## Component Stability
 
