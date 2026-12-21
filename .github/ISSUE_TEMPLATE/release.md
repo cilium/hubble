@@ -13,6 +13,12 @@ title: 'vX.Y.Z release'
       export NEW_RELEASE=1.16.1
       export PREVIOUS_RELEASE=1.16.0
 
+- [ ] Check the [Dependency Dashboard] for a pending `golang` update. Renovate updates the Go
+      version that builds the release binaries (`GOLANG_IMAGE_VERSION` in `Makefile`) and the one
+      CI tests with (the `toolchain` directive in `go.mod`) together. If one is pending, tick its
+      checkbox so Renovate opens the pull request, and get it merged before preparing the
+      release.
+
 - [ ] Create a release prep branch:
 
       git checkout main
@@ -25,11 +31,12 @@ title: 'vX.Y.Z release'
 
      and copy the `replace` directive to `go.mod` if it's out of sync.
 
-- [ ] Update Cilium dependency:
+- [ ] Update Cilium dependency, and the Cilium version the integration tests run against:
 
-      go get github.com/cilium/cilium@${NEW_RELEASE}
+      go get "github.com/cilium/cilium@${NEW_RELEASE}"
       go mod tidy && go mod vendor && go mod verify
-      git add go.mod go.sum vendor
+      sed -i -E "s/^([[:space:]]*CILIUM_VERSION:[[:space:]]*).*/\1v${NEW_RELEASE}/" .github/workflows/integration-tests.yaml
+      git add go.mod go.sum vendor .github/workflows/integration-tests.yaml
 
 - [ ] Prepare release notes. You need to generate release notes from both
       cilium/cilium and cilium/hubble repositories and manually combine them.
@@ -95,6 +102,7 @@ title: 'vX.Y.Z release'
      and then open a pull request against the `main` branch, get it reviewed and merged.
 
 [Cilium release tool]: https://github.com/cilium/release
+[Dependency Dashboard]: https://github.com/cilium/hubble/issues/1023
 [Release workflow]: https://github.com/cilium/hubble/actions/workflows/release.yml
 [`hubble-maintainers` team]: https://github.com/orgs/cilium/teams/hubble-maintainers
 [Releases page]: https://github.com/cilium/hubble/releases

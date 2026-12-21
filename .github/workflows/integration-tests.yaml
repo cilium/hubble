@@ -21,8 +21,10 @@ env:
   # renovate: datasource=github-releases depName=kubernetes-sigs/kind
   KIND_VERSION: v0.33.0
   KIND_CONFIG: .github/kind-config.yaml
-  # renovate: datasource=github-releases depName=cilium/cilium
-  CILIUM_VERSION: v1.20.5
+  # The Cilium version Hubble is released with: bumped together with
+  # github.com/cilium/cilium in go.mod when preparing a release, see
+  # .github/ISSUE_TEMPLATE/release.md.
+  CILIUM_VERSION: v1.20.6
   CILIUM_VALUES: .github/cilium-values.yaml
 
 jobs:
