@@ -86,49 +86,12 @@
       ],
     },
     {
-      groupName: 'all go dependencies main',
-      groupSlug: 'all-go-deps-main',
-      matchFileNames: [
-        'go.mod',
-        'go.sum',
-      ],
-      postUpdateOptions: [
-        'gomodUpdateImportPaths',
-      ],
-      matchUpdateTypes: [
-        'major',
-        'minor',
-        'digest',
-        'patch',
-        'pin',
-        'pinDigest',
-      ],
-      matchBaseBranches: [
-        'main',
-      ],
-    },
-    {
       enabled: false,
       matchPackageNames: [
-        // All of these packages are maintained on a Cilium fork. Thus, we don't
-        // want to update them automatically.
-        'go.universe.tf/metallb',
-        'github.com/cilium/metallb',
-        'github.com/miekg/dns',
-        'github.com/cilium/dns',
-        'github.com/osrg/gobgp/v3',
-        'github.com/cilium/gobgp/v3',
+        // Replaced by a Cilium fork, with the replace directive copied from
+        // cilium/cilium's go.mod.
         'sigs.k8s.io/controller-tools',
-        'github.com/cilium/controller-tools',
-        'k8s.io/client-go',
-        'github.com/cilium/client-go',
-        // We update this dependency manually together with envoy proxy updates
-        'github.com/cilium/proxy',
-        // We need v1.0.6-0.20210604193023-d5e0c0615ace from pflag, but
-        // renovate wants to downgrade to 1.0.5. Can be removed if pflag ever
-        // tags a new release.
-        'github.com/spf13/pflag',
-        // k8s dependencies will be updated manually along with tests
+        // k8s dependencies follow the versions in cilium/cilium's go.mod.
         '/k8s.io/*/',
         '/sigs.k8s.io/*/',
       ],
@@ -144,18 +107,31 @@
       ],
     },
     {
-      groupName: 'alpine',
-      // Restrict the alpine version that can be used on stable branches
+      // Update the go.mod toolchain directive (the Go version CI tests with,
+      // through setup-go) and the Makefile image (the Go version that builds
+      // the release binaries, as it sets GOTOOLCHAIN=local) in the same PR,
+      // as soon as both are available, so that we test and ship the same Go.
+      //
+      // minimumGroupSize waits for both updates. Go patch releases carry
+      // security fixes that Renovate's vulnerability alerts don't report, as
+      // they cover modules and not the Go standard library, so the cooldown
+      // and the weekly schedule are lifted for Go versions. Digest-only image
+      // updates are a single update, so they are left out.
       matchPackageNames: [
-        'docker.io/library/alpine',
+        'docker.io/library/golang',
+        'library/golang',
+        'go',
+        'golang',
       ],
-    },
-    {
-      // Group golangci-lint updates to overrule grouping of version updates in the GHA files.
-      // Without this, golangci-lint updates are not in sync for GHA files and other usages.
-      groupName: 'golangci-lint',
-      matchDepNames: [
-        'golangci/golangci-lint',
+      matchUpdateTypes: [
+        'major',
+        'minor',
+        'patch',
+      ],
+      minimumGroupSize: 2,
+      minimumReleaseAge: null,
+      schedule: [
+        'at any time',
       ],
     },
   ],
