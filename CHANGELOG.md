@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Summary of Changes
 ------------------
 
+## [1.20.6] - 2026-12-21
+[1.20.6]: https://github.com/cilium/cilium/compare/v1.20.5...v1.20.6
+
+**Misc Changes:**
+* chore(deps): update go toolchain directive to v1.27.5 (cilium/hubble#1851, @renovate[bot])
+* chore(deps): update module github.com/go-openapi/swag/yamlutils to v0.27.1 [security] (cilium/hubble#1849, @renovate[bot])
+* chore(deps): update softprops/action-gh-release action to v3.0.5 (cilium/hubble#1848, @renovate[bot])
+
+
 ## [1.20.5] - 2026-12-07
 [1.20.5]: https://github.com/cilium/cilium/compare/v1.20.4...v1.20.5
 
