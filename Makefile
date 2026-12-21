@@ -24,8 +24,8 @@ RENOVATE_GITHUB_COM_TOKEN ?= $(shell gh auth token)
 TEST_TIMEOUT ?= 5s
 
 # renovate: datasource=docker depName=library/golang
-GOLANG_IMAGE_VERSION = 1.27.4-alpine
-GOLANG_IMAGE_SHA = sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280
+GOLANG_IMAGE_VERSION = 1.27.5-alpine
+GOLANG_IMAGE_SHA = sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa
 
 # Add the ability to override variables
 -include Makefile.override
