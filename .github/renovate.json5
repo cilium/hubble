@@ -144,6 +144,34 @@
       ],
     },
     {
+      // Update the go.mod toolchain directive (the Go version CI tests with,
+      // through setup-go) and the Makefile image (the Go version that builds
+      // the release binaries, as it sets GOTOOLCHAIN=local) in the same PR,
+      // as soon as both are available, so that we test and ship the same Go.
+      //
+      // minimumGroupSize waits for both updates. Go patch releases carry
+      // security fixes that Renovate's vulnerability alerts don't report, as
+      // they cover modules and not the Go standard library, so the cooldown
+      // and the weekly schedule are lifted for Go versions. Digest-only image
+      // updates are a single update, so they are left out.
+      matchPackageNames: [
+        'docker.io/library/golang',
+        'library/golang',
+        'go',
+        'golang',
+      ],
+      matchUpdateTypes: [
+        'major',
+        'minor',
+        'patch',
+      ],
+      minimumGroupSize: 2,
+      minimumReleaseAge: null,
+      schedule: [
+        'at any time',
+      ],
+    },
+    {
       groupName: 'alpine',
       // Restrict the alpine version that can be used on stable branches
       matchPackageNames: [
