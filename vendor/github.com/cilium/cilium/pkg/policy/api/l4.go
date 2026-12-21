@@ -46,7 +46,8 @@ type PortProtocol struct {
 	// +kubebuilder:validation:Pattern=`^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$`
 	Port string `json:"port,omitempty"`
 
-	// EndPort can only be an L4 port number.
+	// A nonzero EndPort specifies the inclusive end of a range.
+	// It requires a numeric Port and must be greater than or equal to Port.
 	//
 	// +kubebuilder:validation:Minimum=0
 	// +kubebuilder:validation:Maximum=65535
@@ -177,7 +178,7 @@ type Listener struct {
 	// +kubebuilder:validation:Minimum=1
 	// +kubebuilder:validation:Maximum=100
 	// +kubebuilder:validation:Optional
-	Priority uint8 `json:"priority"`
+	Priority uint8 `json:"priority,omitzero"`
 }
 
 // ServerName allows using '*' wildcard specifier for matching server names with
